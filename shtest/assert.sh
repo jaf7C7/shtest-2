@@ -24,7 +24,7 @@ assert_equal () {
 	# $2 - actual value
 	if test "$1" != "$2"
 	then
-		printf "expected: '%s'\nactual: '%s'\n\n" "$1" "$2"
+		printf "expected: '%s'\n  actual: '%s'\n\n" "$1" "$2"
 		return 1
 	fi
 }

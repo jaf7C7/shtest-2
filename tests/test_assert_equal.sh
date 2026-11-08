@@ -17,7 +17,7 @@ test_prints_message_if_strings_are_not_equal () {
 	other_string='b'
 	msg="\
 expected: '$string'
-actual: '$other_string'\
+  actual: '$other_string'\
 "
 
 	result=$(assert_equal "$string" "$other_string")
