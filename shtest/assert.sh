@@ -24,9 +24,18 @@ assert_equal () {
 	# $2 - actual value
 	if test "$1" != "$2"
 	then
-		printf "expected: '%s'\n  actual: '%s'\n\n" "$1" "$2"
+		printf "expected: '%s'\n  actual: '%s'\n\n" \
+			"$(__shtest_show_whitespace "$1")" \
+			"$(__shtest_show_whitespace "$2")"
 		return 1
 	fi
+}
+
+__shtest_show_whitespace () {
+	# $1 - string in which to make spaces and tabs visible
+	#
+	# Spaces become '·' and tabs become '»' padded to 8 columns.
+	printf '%s\n' "$1" | sed "s/ /·/g; s/$(printf '\t')/»       /g"
 }
 
 assert_exit_code () {

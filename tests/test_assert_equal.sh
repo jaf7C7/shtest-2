@@ -32,3 +32,16 @@ test_does_not_print_message_if_strings_are_equal () {
 
 	test "$result" = ""
 }
+
+test_makes_whitespace_explicit_in_error_messages () {
+	string='        a'
+	other_string='	a'
+	msg="\
+expected: '········a'
+  actual: '»       a'\
+"
+
+	result=$(assert_equal "$string" "$other_string")
+
+	test "$result" = "$msg"
+}
